@@ -1,0 +1,42 @@
+name: Scan-Index bauen
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * 1'   # jeden Montag früh: neue Karten ergänzen
+  push:
+    branches: [main]
+    paths:
+      - 'tools/**'
+      - '.github/workflows/scan-index.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scan-index
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: sharp installieren
+        working-directory: tools
+        run: npm install --no-save --no-audit --no-fund sharp@0.33.5
+      - name: Index berechnen
+        run: node tools/build-index.mjs
+      - name: Index speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scan
+          if git diff --cached --quiet; then echo "Keine Änderungen"; exit 0; fi
+          git commit -m "Scan-Index aktualisiert"
+          git pull --rebase
+          git push
