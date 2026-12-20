@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: scan-index
@@ -40,3 +41,13 @@ jobs:
           git commit -m "Scan-Index aktualisiert"
           git pull --rebase
           git push
+
+  wachhalten:
+    # GitHub pausiert geplante Abläufe nach 60 Tagen ohne Änderungen im Projekt.
+    # Das erneute Freischalten bei jedem Lauf setzt diese Frist zurück.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ablauf aktiv halten
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable scan-index.yml --repo "${{ github.repository }}"
