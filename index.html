@@ -185,25 +185,47 @@ input[type=search],input[type=number]{font-size:16px}}
 .chip.active,.tab.active{background:#494393;color:white}
 .panel hr{border:0;border-top:1px solid #414354}}
 .nav-inner .tab[data-tab=scan]{position:relative;overflow:visible;padding-top:35px}.nav-inner .tab[data-tab=scan] svg{position:absolute;top:-21px;width:55px;height:55px;border-radius:50%;background:linear-gradient(#f02832,#aa0010);padding:13px;border:3px solid white;color:white;box-shadow:0 5px 12px #4005}
-/* Rectangular layout */
-:root{--surface:#fff;--line:#dce1eb;--ground:#f3f5f9;--selected:#204caa}
-@media(prefers-color-scheme:dark){:root{--surface:#1c202b;--line:#393f51;--ground:#10131a;--selected:#afc5ff}}
-body,#app,dialog{background:var(--ground)}
-#app *,dialog,dialog *,#nav *,#toast,.undo{border-radius:0!important}
-.project,.panel,.field,.result-card,.round,.secondary,.search,.seg,dialog{background:var(--surface);border:1px solid var(--line);box-shadow:none}
-.project{border-left:4px solid var(--accent);padding-block:18px}
-.summary{background:linear-gradient(112deg,#112340,#29479d);padding:20px;isolation:isolate}
-.summary:after{z-index:-1;inset:-40% -55px auto auto;transform:skewX(-19deg);height:200%;background:repeating-linear-gradient(90deg,transparent 0 15px,#ffffff15 15px 29px);border-radius:0}
-.summary strong,.count,.total{font-variant-numeric:tabular-nums}
-.field.own{border-color:#309b73}.field .tick,.dexwrap .tick{box-shadow:0 1px 5px #1019342b}
-.nav-wrap{padding:0 0 var(--safe);background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 16px #0e193509}
-.nav-inner{padding:0;border:none;box-shadow:none;background:transparent;max-width:620px}
-.nav-inner .tab{height:66px;justify-content:center;padding:0;gap:6px;border-top:3px solid transparent;font-size:clamp(10px,2.7vw,12px)}
-.nav-inner .tab.active{color:var(--selected);background:transparent;border-top-color:currentColor}
-.nav-inner .tab[data-tab=scan]{padding:0 0 8px;justify-content:flex-end;border:0}
-.nav-inner .tab[data-tab=scan] svg{top:-12px;width:54px;height:54px;background:#d61830;box-shadow:0 3px 7px #78041b26;border:2px solid var(--surface)}
-.nav-inner .tab[data-tab=scan].active{color:#e43146}
-@media(max-width:360px){.project{padding-inline:10px}.project-info{padding-right:4px}}
+/* Iridescent background and glass surfaces */
+:root{--ink:#101d43;--muted:#435574;--glass:linear-gradient(125deg,#ffffffeb,#ffffff95);--edge:#fffffff5;--tint:#00a797}
+body,#app{color:var(--ink);background:transparent}
+body{isolation:isolate}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 9% 9%,#b1e6ff,transparent 42%),radial-gradient(ellipse at 93% 36%,#dac5ff88,transparent 47%),linear-gradient(146deg,#ecfaff 10%,#c9d6ff 24%,#fff5ff 32%,#c1f7f5 38%,#fdfdff 44%,#dae6ff 58%,#ffe4f9 69%,#dcfaff 74%,#c8dbff 95%)}
+:root{background:#e8f1ff}
+.project,.panel,.round,.secondary,.nav-inner,.search,.field,.seg,.chip:not(.active),.prefs select,.pager button,.pager select{
+ background:var(--glass);color:var(--ink);border:1px solid var(--edge);
+ box-shadow:inset 0 1px 2px #ffffff90,0 6px 20px #33469211,0 1px 3px #344bbb12;
+ -webkit-backdrop-filter:blur(19px) saturate(145%);backdrop-filter:blur(19px) saturate(145%)}
+.project,.panel{border-radius:22px}.field{border-radius:13px;backdrop-filter:none;-webkit-backdrop-filter:none}.field.own{border-color:var(--tint)}
+.project .meta,.project .count,.values span,.label,.fnum,.notice,.page-label{color:var(--muted)}
+.project .fill,.panel .fill{background:linear-gradient(90deg,#7065ef,#31b7dd,#07bda6)}.track{background:#7583b929;height:7px}.pct{color:var(--ink)}
+.prism-head,.prism-title,.prism-count{display:flex;align-items:center;justify-content:space-between}
+.prism-head strong{font-size:30px;font-weight:850;letter-spacing:-1.6px}
+.prism-head .round,.prism-title .round{border-radius:15px;width:44px;height:44px}
+.prism-title h1{font-size:23px;margin:0;letter-spacing:-.8px}.prism-title{margin:13px 0}
+.prism-stage{position:relative;display:grid;place-items:center;isolation:isolate;height:clamp(170px,49vw,245px);margin:7px 0 0}
+.prism-stage:before{content:"";position:absolute;inset:0 -16px;background:radial-gradient(ellipse at center bottom,#fff 5%,transparent 68%),linear-gradient(150deg,transparent 48%,#fff9 50%,#fddfff91 52%,#fff6b977 54%,#b0ffff94 56%,transparent 60%);mask-image:linear-gradient(to right,transparent,#000 18% 82%,transparent);z-index:-1}
+.prism-stage:after{content:"✦";position:absolute;top:8%;left:10%;color:white;font-size:23px;text-shadow:0 0 8px #8295ef,63vw 9px 5px white;pointer-events:none}
+.showcard{grid-area:1/1;width:clamp(92px,29vw,145px);background:linear-gradient(130deg,#fff,#a1f8ff,#efbaff,#fff5bc,#8af4ff);border:0;padding:2px;border-radius:10px;box-shadow:0 10px 24px #30278740;position:relative}
+.showcard .ci{border-radius:8px}.showcard:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(125deg,transparent 22%,#ffffff55 32%,#b8ffff44 36%,transparent 48%);pointer-events:none}
+.showcard:first-child:not(:only-child){transform:translate(-72%,5%) rotate(-14deg)}
+.showcard:nth-child(2){transform:translate(72%,5%) rotate(14deg)}
+.showcard:nth-child(3){transform:translateY(-3%)}
+.showcard:first-child:nth-last-child(2){transform:translate(-46%,3%) rotate(-9deg)}
+.showcard:nth-child(2):last-child{transform:translate(46%,3%) rotate(9deg)}
+.prism-count{justify-content:center;gap:14px;font-size:30px;letter-spacing:-1.2px;font-weight:830;margin:12px 0 0}
+.prism-count:before,.prism-count:after{content:"";height:2px;width:42px;background:linear-gradient(90deg,transparent,#0ebeb2)}
+.prism-count:after{transform:rotate(180deg)}
+.nav-wrap{padding:10px 10px calc(9px + var(--safe));background:transparent}
+.nav-inner{border-radius:24px;padding:5px;background:var(--glass)}
+.nav-inner .tab{height:60px;color:var(--muted);justify-content:center;padding:0;border-radius:18px;font-size:clamp(10px,2.7vw,12px)}
+.nav-inner .tab.active{background:#ffffffa8;color:#006e71;box-shadow:0 2px 6px #34367516}
+.nav-inner .tab[data-tab=scan]{padding:0 0 6px;justify-content:flex-end}
+.nav-inner .tab[data-tab=scan] svg{top:-13px;width:52px;height:52px;border-radius:16px;border:2px solid #fff}
+@media(prefers-color-scheme:dark){
+ :root{background:#12192d;--ink:#f6f7ff;--muted:#c0cce6;--glass:linear-gradient(125deg,#29345bee,#16223aca);--edge:#dce7ff40}
+ body:before{background:radial-gradient(ellipse at 85% 22%,#534692,transparent 50%),radial-gradient(ellipse at 10% 27%,#135368,transparent 41%),#0c1122}
+ .nav-inner .tab.active{color:#7df6eb;background:#ffffff1a}.prism-stage:before{opacity:.35}
+}
 </style></head><body>
 <main id="app"><p class="notice">MyBinder wird geladen …</p></main><nav id="nav" aria-label="Navigation"></nav><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>
@@ -362,7 +384,13 @@ function fanHtml(b,s){const mode=coverOpts(b).includes(b.cover)?b.cover:'auto';
  list=list.slice(0,3);
  if(!isCardB(b)&&list.length<2)return art();
  return list.map(c=>cardImg(c)).join('')}
-function overview(){return `<div class="brand">${LOGO}<span><b>My</b>Binder</span></div>`+head('Meine Binder','')+summary()+`<div class="label">${S.binders.length} BINDER</div>`+S.binders.map(b=>{const s=bstats(b);const fan=fanHtml(b,s);
+function overview(){
+ const ownedCards=Object.values(S.cards).filter(owned).reverse()
+ const cards=ownedCards.slice(0,3)
+ return `<div class="prism-head"><strong>MyBinder</strong><button class="round" data-act="settings" aria-label="Einstellungen">${icon('settings')}</button></div>
+ ${cards.length?'<div class="prism-stage">'+cards.map(c=>`<button class="showcard" data-showcard="${esc(ck(c))}" aria-label="${esc(c.name)} öffnen">${cardImg(c,{high:true})}</button>`).join('')+'</div>':''}
+ <div class="prism-count">${ownedCards.length} ${ownedCards.length===1?'Karte':'Karten'}</div>
+ <div class="prism-title"><h1>Meine Binder</h1><button class="round" data-act="newbinder" aria-label="Neuer Binder">${icon('plus')}</button></div>`+S.binders.map(b=>{const s=bstats(b);const fan=fanHtml(b,s);
  return `<button class="project" data-act="open" data-b="${esc(b.id)}" style="--accent:${esc(b.accent)}"><div class="project-info"><h3>${esc(b.name)}</h3><div class="meta">${esc(bMeta(b))}</div><div class="count"><span>${s.have} / ${s.t} Karten</span><span class="pct">${s.pct}%</span></div>${progress(s.pct)}<div class="values"><div><span>Gesammelt</span><b>${euro(s.haveV)}</b></div><div><span>Fehlt noch</span><b>${sumTxt(s.missV,s.missOpen)}</b></div>${isCardB(b)?'':`<div><span>Wunschkarten</span><b>${s.chosen} / ${s.t}</b></div>`}</div></div>${fan.logo?`<div class="fan">${fan.logo}</div>`:`<div class="fan"><div class="fan-stack">${fan}</div></div>`}</button>`}).join('')+`<button class="secondary full" data-act="newbinder">${icon('plus')} Neuen Binder anlegen</button><p class="statusline">Preise: Cardmarket-Trend über TCGdex, täglich aktualisiert. Alle Daten bleiben in diesem Browser – denk an regelmäßige Backups (Einstellungen).</p>`}
 function binderView(){const b=active,s=bstats(b),card=isCardB(b);
  const panel=card?`<section class="panel" style="--accent:${esc(b.accent)}"><div class="row"><b>${s.have} / ${s.t} Karten</b><b style="color:${esc(b.accent)}">${s.pct}%</b></div><div style="margin:12px 0">${progress(s.pct)}</div><div class="row"><small>Wert gesammelt</small><b>${euro(s.haveV)}</b></div><div class="row" style="margin-top:7px"><small>Fehlende Karten kosten</small><b>${sumTxt(s.missV,s.missOpen)}</b></div><p class="notice">${s.t-s.have} Karten fehlen dir noch${s.loaded<s.t?` · Preise werden geladen (${s.loaded}/${s.t})`:''} · Tippe auf den Kreis oben rechts an einer Karte, um sie schnell abzuhaken.</p></section>`
@@ -665,6 +693,11 @@ async function refreshAll(){const all=binderCards();for(const c of Object.values
 function openBinder(b){active=b;bFilter='all';bQuery='';bLimit=90;bSort=b.kind==='artist'?'set':'num';tab='binder';render();if(isCardB(b)){const p=b.kind==='set'?setData(b.src.id,b.lang).then(m=>m.cards):artistCards(b.src.names||[b.src.name],b.lang);p.then(cs=>{if(cs.length&&cs.length>=b.cards.length&&JSON.stringify(cs.map(brief))!==JSON.stringify(b.cards)&&b.cards.every(old=>cs.some(c=>ck(c)===ck(old)))){b.cards=cs.map(brief);save();if(active===b)render(true)}}).catch(()=>{});b.cards.forEach(c=>detail(c).catch(()=>{}))}}
 
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
+ if(d.showcard){
+  const c=S.cards[d.showcard]
+  if(c){SH=newSH({type:'set'},c.lang,{view:'card',card:c,cards:[c]});drawSheet();detail(c).catch(()=>{})}
+  return
+ }
  if(d.tab){tab=d.tab;active=null;closeSheet();render();return}
  if(d.step){jump((pagePositions.get(active.id)||0)+Number(d.step));return}
  if(d.bf){bFilter=d.bf;bLimit=90;render(true);return}
