@@ -149,24 +149,9 @@ label.primary,label.secondary{cursor:pointer}
 .shutter{width:76px;height:76px;border-radius:50%;background:#fff;border:5px solid #FFCB05;box-shadow:0 0 0 4px #ffffff55}.shutter:active{scale:.92}
 @media(max-width:360px){.fan{width:94px}.fan-stack{scale:.85}.project{padding:12px}.fields,.scards{gap:7px}.search select{width:120px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-.summary{display:grid;gap:6px;position:relative;overflow:hidden;padding:22px;border-radius:24px;color:white;background:linear-gradient(115deg,#182451,#5451bc 75%,#8670e8);margin:14px 0 20px;font-size:14px}
-.summary:after{content:'';position:absolute;inset:-40px -52px auto auto;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,transparent 13%,#fff2 14% 20%,transparent 21%),linear-gradient(155deg,#fff1 47%,transparent 47% 53%,#fff1 53%);pointer-events:none}
-.summary strong{font-size:34px;letter-spacing:-1.3px}.summary small{color:#e2e4ff;letter-spacing:1.6px;font-weight:700}
 .prefs{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;margin:12px 0}.prefs select,#paid{padding:9px;border-radius:12px;border:1px solid #8892ad66;font-size:16px;max-width:130px}
-.dexwrap{position:relative;min-width:0}.dexwrap .field{height:100%}.fields{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));row-gap:16px}
-.ci.dim img{filter:grayscale(1);opacity:.78}.tick:before{content:'';position:absolute;inset:-5px}.mini-cm{min-height:44px;font-size:13px}.tab{min-width:0;padding-inline:0;font-size:10px}
+.dexwrap{position:relative;min-width:0}.dexwrap .field{height:100%}.fields{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}
 .undo{position:fixed;bottom:calc(108px + var(--safe));left:50%;transform:translateX(-50%);white-space:nowrap;z-index:500;border:0;border-radius:30px;background:#302788;color:white;padding:15px 20px;font-weight:650}
-@media(min-width:850px){#app:has(#bgrid),#app:has(.project){max-width:980px}#bgrid .fields{grid-template-columns:repeat(calc(var(--cols)*2),minmax(0,1fr))}#bgrid .fields:has(.page-label){grid-template-columns:repeat(var(--cols),minmax(0,1fr));max-width:690px;margin:auto}}
-@media(prefers-color-scheme:dark){
-:root{color-scheme:dark;background:#101117;color:#f5f6fb}
-body,#app,dialog{background:#101117;color:#f5f6fb}
-.panel,.project,.field,.nav-inner,.chip,.search,.secondary,.round,.seg,.sc,.result-card,input,select,.target,.art-btn,.tab.active,.seg button.on{background:#21232e;color:#f6f7ff;border-color:#393c4a}
-small,.notice,.label,.fnum,.page-label,.tab,.back,.seg button,.project p,.sub{color:#b6bdd2}
-h1,h2,h3,.fname,.total,.project b,.brand,.mid b{color:#fafaff}
-a{color:#aaaaff}.mini-cm,.primary{color:white}.field.empty .fart,.ci{background:#303340}
-}
-
 .pager{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0 18px}
 .pager button,.pager select{color:inherit;background:transparent;border:1px solid #8791ae66;border-radius:16px;min-height:44px;padding:0 12px;font-size:16px}
 .pager button{width:46px;font-size:26px}.pager button:disabled{opacity:.35}
@@ -174,72 +159,11 @@ a{color:#aaaaff}.mini-cm,.primary{color:white}.field.empty .fart,.ci{background:
 .blank{aspect-ratio:63/88;border:1px dashed #8290ab66;border-radius:10px}
 .fnum{overflow-wrap:anywhere}.prefs label{min-height:44px;display:flex;gap:5px;align-items:center}
 .prefs input[type=checkbox],#ordered{width:20px;height:20px;accent-color:#5856d6}
-@media(max-width:450px){
-#bgrid .fields{column-gap:7px}.paper .field:not(.cf),.paper .cf .art-btn{padding:4px}
-#bgrid .paper{padding:9px}.field .badge.price{font-size:10px;max-width:100%;overflow:hidden}
-.tab{padding-block:11px}.nav-wrap{padding-inline:8px}.field .tick,.dexwrap .tick{top:-6px;right:-5px}
-input[type=search],input[type=number]{font-size:16px}}
-@media(prefers-color-scheme:dark){
-.nav-wrap{background:linear-gradient(transparent,#101117 80%)}
-.header .subtitle,.project-info small,.project-info p,.field .fnum,.notice,.label{color:#bdc5d8}
-.chip.active,.tab.active{background:#494393;color:white}
-.panel hr{border:0;border-top:1px solid #414354}}
-.nav-inner .tab[data-tab=scan]{position:relative;overflow:visible;padding-top:35px}.nav-inner .tab[data-tab=scan] svg{position:absolute;top:-21px;width:55px;height:55px;border-radius:50%;background:linear-gradient(#f02832,#aa0010);padding:13px;border:3px solid white;color:white;box-shadow:0 5px 12px #4005}
-/* Liquid Glass */
-:root{--ink:#101d43;--muted:#435574;--glass:linear-gradient(125deg,#ffffffeb,#ffffff95);--edge:#fffffff5;--tint:#00a797}
-body,#app{color:var(--ink);background:transparent}
-body{isolation:isolate}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 9% 9%,#b1e6ff,transparent 42%),radial-gradient(ellipse at 93% 36%,#dac5ff88,transparent 47%),linear-gradient(146deg,#ecfaff 10%,#c9d6ff 24%,#fff5ff 32%,#c1f7f5 38%,#fdfdff 44%,#dae6ff 58%,#ffe4f9 69%,#dcfaff 74%,#c8dbff 95%)}
-:root{background:#e8f1ff}
-.project,.panel,.round,.secondary,.nav-inner,.search,.field,.seg,.chip:not(.active),.prefs select,.pager button,.pager select{
- background:var(--glass);color:var(--ink);border:1px solid var(--edge);
- box-shadow:inset 0 1px 2px #ffffff90,0 6px 20px #33469211,0 1px 3px #344bbb12;
- -webkit-backdrop-filter:blur(19px) saturate(145%);backdrop-filter:blur(19px) saturate(145%)}
-.project,.panel{border-radius:22px}.field{border-radius:13px;backdrop-filter:none;-webkit-backdrop-filter:none}.field.own{border-color:var(--tint)}
-.project .meta,.project .count,.values span,.label,.fnum,.notice,.page-label{color:var(--muted)}
-.project .fill,.panel .fill{background:linear-gradient(90deg,#7065ef,#31b7dd,#07bda6)}.track{background:#7583b929;height:7px}.pct{color:var(--ink)}
-.glass-head,.glass-title,.glass-count{display:flex;align-items:center;justify-content:space-between}
-.glass-head strong{font-size:30px;font-weight:850;letter-spacing:-1.6px}
-.glass-head .round,.glass-title .round{border-radius:15px;width:44px;height:44px}
-.glass-title h1{font-size:23px;margin:0;letter-spacing:-.8px}.glass-title{margin:13px 0}
-.nav-wrap{padding:10px 10px calc(9px + var(--safe));background:transparent}
-.nav-inner{border-radius:24px;padding:5px;background:var(--glass)}
-.nav-inner .tab{height:60px;color:var(--muted);justify-content:center;padding:0;border-radius:18px;font-size:clamp(10px,2.7vw,12px)}
-.nav-inner .tab.active{background:#ffffffa8;color:#006e71;box-shadow:0 2px 6px #34367516}
-.nav-inner .tab[data-tab=scan]{padding:0 0 6px;justify-content:flex-end}
-.nav-inner .tab[data-tab=scan] svg{top:-13px;width:52px;height:52px;border-radius:16px;border:2px solid #fff}
-@media(prefers-color-scheme:dark){
- :root{background:#12192d;--ink:#f6f7ff;--muted:#c0cce6;--glass:linear-gradient(125deg,#29345bee,#16223aca);--edge:#dce7ff40}
- body:before{background:radial-gradient(ellipse at 85% 22%,#534692,transparent 50%),radial-gradient(ellipse at 10% 27%,#135368,transparent 41%),#0c1122}
- .nav-inner .tab.active{color:#7df6eb;background:#ffffff1a}
-}
-
-:root{--ink:#101528;--muted:#384365;--glass:linear-gradient(125deg,#ffffffad,#ffffff52 72%,#ffffff86);--edge:#ffffffd9}
-body:before{background:
- radial-gradient(ellipse 105% 37% at 20% 93%,transparent 68%,#ffffff80 76%,#ffffffde 76.4%,#99a9e86b 77%,transparent 89%),
- radial-gradient(ellipse 120% 38% at 105% 1%,transparent 65%,#ffffff70 76%,#fff 76.4%,#9da6ef70 77%,transparent 95%),
- radial-gradient(ellipse 116% 35% at 3% 57%,transparent 68%,#c3d6ff 78%,#ffffffcf 79%,#98b4ed66 80%,transparent 100%),
- linear-gradient(146deg,#e6eeff,#b9dafe 28%,#d1cdff 52%,#afc9f9 73%,#e0e6ff)}
-.glass-count{justify-content:flex-start;font-weight:780;letter-spacing:-.055em;font-size:clamp(38px,10.6vw,57px);margin:clamp(36px,7vh,76px) 0}
-.glass-title h1{font-size:clamp(24px,6.6vw,32px);letter-spacing:-1px}
-.glass-head strong{font-weight:770}
-.project,.nav-inner,.glass-head .round,.glass-title .round{
- box-shadow:inset 0 2px 3px #ffffff90,inset 0 -2px 5px #fff5,0 8px 26px #334a9014,0 1px 3px #334a9012;
- -webkit-backdrop-filter:blur(22px) saturate(145%);backdrop-filter:blur(22px) saturate(145%)}
-.project{border-radius:26px;margin-bottom:16px;min-height:132px;padding:14px 18px}
-.project h3{color:var(--ink);font-size:clamp(18px,5.1vw,24px);letter-spacing:-.65px;overflow-wrap:anywhere}
-.project .count{font-size:15px;margin:17px 0 9px;color:var(--ink)}
-.project .track{height:9px;background:#ffffff8c;box-shadow:inset 0 1px 2px #31459233,0 1px 1px #fff}
-.project .fill,.panel .fill{background:linear-gradient(95deg,#8789ff,#505bd2)}
-.fan:before{display:none}.fan-stack,.fan .fan-logo{animation:none}
-.nav-inner .tab.active{color:#172146}.nav-inner{border-radius:29px}
-@media(max-width:360px){.project{padding:12px}.project-info{padding-right:3px}.project h3{font-size:17px}}
-@media(prefers-color-scheme:dark){
- :root{--ink:#f7f9ff;--muted:#dae2ff;--glass:linear-gradient(125deg,#303e6399,#111d39b8);--edge:#ffffff47}
- body:before{filter:brightness(.34) saturate(165%)}
- .project,.nav-inner,.glass-head .round,.glass-title .round{box-shadow:inset 0 1px 2px #ffffff40,0 8px 20px #12173333}
- .project .track{background:#ffffff30;box-shadow:none}.nav-inner .tab.active{color:white}
-}
+.ci.dim img{filter:grayscale(1)}
+.tick:before{content:"";position:absolute;inset:-5px}
+#bgrid .fields{grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}
+.prefs{display:grid;grid-template-columns:1fr}
+.prefs select{width:auto;margin-left:auto}
 </style></head><body>
 <main id="app"><p class="notice">MyBinder wird geladen …</p></main><nav id="nav" aria-label="Navigation"></nav><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>
@@ -398,18 +322,14 @@ function fanHtml(b,s){const mode=coverOpts(b).includes(b.cover)?b.cover:'auto';
  list=list.slice(0,3);
  if(!isCardB(b)&&list.length<2)return art();
  return list.map(c=>cardImg(c)).join('')}
-function overview(){
- const ownedCards=Object.values(S.cards).filter(owned).reverse()
- return `<div class="glass-head"><strong>MyBinder</strong><button class="round" data-act="settings" aria-label="Einstellungen">${icon('settings')}</button></div>
- <div class="glass-count">${ownedCards.length} ${ownedCards.length===1?'Karte':'Karten'}</div>
- <div class="glass-title"><h1>Meine Binder</h1><button class="round" data-act="newbinder" aria-label="Neuer Binder">${icon('plus')}</button></div>`+S.binders.map(b=>{const s=bstats(b);const fan=fanHtml(b,s);
- return `<button class="project" data-act="open" data-b="${esc(b.id)}" style="--accent:${esc(b.accent)}"><div class="project-info"><h3>${esc(b.name)}</h3><div class="count">${s.have} / ${s.t}</div>${progress(s.pct)}</div>${fan.logo?`<div class="fan">${fan.logo}</div>`:`<div class="fan"><div class="fan-stack">${fan}</div></div>`}</button>`}).join('')+`<button class="secondary full" data-act="newbinder">${icon('plus')} Neuen Binder anlegen</button><p class="statusline">Preise: Cardmarket-Trend über TCGdex, täglich aktualisiert. Alle Daten bleiben in diesem Browser – denk an regelmäßige Backups (Einstellungen).</p>`}
+function overview(){return `<div class="brand">${LOGO}<span><b>My</b>Binder</span></div>`+head('Meine Binder','Deine Karten, Feld für Feld.')+`<div class="label">${S.binders.length} BINDER</div>`+S.binders.map(b=>{const s=bstats(b);const fan=fanHtml(b,s);
+ return `<button class="project" data-act="open" data-b="${esc(b.id)}" style="--accent:${esc(b.accent)}"><div class="project-info"><h3>${esc(b.name)}</h3><div class="meta">${esc(bMeta(b))}</div><div class="count"><span>${s.have} / ${s.t} Karten</span><span class="pct">${s.pct}%</span></div>${progress(s.pct)}<div class="values"><div><span>Gesammelt</span><b>${euro(s.haveV)}</b></div><div><span>Fehlt noch</span><b>${sumTxt(s.missV,s.missOpen)}</b></div>${isCardB(b)?'':`<div><span>Wunschkarten</span><b>${s.chosen} / ${s.t}</b></div>`}</div></div>${fan.logo?`<div class="fan">${fan.logo}</div>`:`<div class="fan"><div class="fan-stack">${fan}</div></div>`}</button>`}).join('')+`<button class="secondary full" data-act="newbinder">${icon('plus')} Neuen Binder anlegen</button><p class="statusline">Preise: Cardmarket-Trend über TCGdex, täglich aktualisiert. Alle Daten bleiben in diesem Browser – denk an regelmäßige Backups (Einstellungen).</p>`}
 function binderView(){const b=active,s=bstats(b),card=isCardB(b);
  const panel=card?`<section class="panel" style="--accent:${esc(b.accent)}"><div class="row"><b>${s.have} / ${s.t} Karten</b><b style="color:${esc(b.accent)}">${s.pct}%</b></div><div style="margin:12px 0">${progress(s.pct)}</div><div class="row"><small>Wert gesammelt</small><b>${euro(s.haveV)}</b></div><div class="row" style="margin-top:7px"><small>Fehlende Karten kosten</small><b>${sumTxt(s.missV,s.missOpen)}</b></div><p class="notice">${s.t-s.have} Karten fehlen dir noch${s.loaded<s.t?` · Preise werden geladen (${s.loaded}/${s.t})`:''} · Tippe auf den Kreis oben rechts an einer Karte, um sie schnell abzuhaken.</p></section>`
  :`<section class="panel" style="--accent:${esc(b.accent)}"><div class="row"><b>${s.have} / ${s.t} Karten</b><b style="color:${esc(b.accent)}">${s.pct}%</b></div><div style="margin:12px 0">${progress(s.pct)}</div><div class="row"><small>Wert gesammelt</small><b>${euro(s.haveV)}</b></div><div class="row" style="margin-top:7px"><small>Fehlende Wunschkarten kosten</small><b>${sumTxt(s.missV,s.missOpen)}</b></div><p class="notice">${s.t-s.chosen} Felder noch ohne Wunschkarte · ${s.chosen-s.have} Karten fehlen dir noch</p></section>`;
  const filters=card?[['all','Alle'],['missing','Fehlend'],['owned','Gesammelt']]:[['all','Alle'],['missing','Fehlend'],['owned','Gesammelt'],['empty','Ohne Karte'],['leg','Legendär'],['myth','Mysteriös']];
  const sorts=card?`<div class="chips">${[[b.kind==='set'?'num':'set',b.kind==='set'?'Nummer':'Set & Nummer'],['rare','Seltenheit'],['high','Preis ↓'],['low','Preis ↑']].map(([v,n])=>`<button class="chip ${bSort===v?'active':''}" data-bs="${v}">${n}</button>`).join('')}</div>`:'';
- return `<button class="back" data-act="home">${icon('back')} Binder</button>${head(b.name,card?`${KINDS[b.kind]} · ${s.t} Karten · ${langTxt(b)}`:`${s.t} Pokémon · Karten auf ${langTxt(b)}`,'editbinder')}${panel}${options(b)}<div class="chips">${filters.map(([v,n])=>`<button class="chip ${bFilter===v?'active':''}" data-bf="${v}">${n}</button>`).join('')}</div>${sorts}<div class="search"><input id="bq" type="search" placeholder="${card?'Name oder Nummer suchen':'Pokémon oder Nummer suchen'}" aria-label="Suchen" value="${esc(bQuery)}" autocomplete="off"></div><div id="bgrid" style="--cols:${b.pockets===4?2:b.pockets>=12?4:3};--accent:${esc(b.accent)}"></div>`}
+ return `<button class="back" data-act="home">${icon('back')} Binder</button>${head(b.name,card?`${KINDS[b.kind]} · ${s.t} Karten · ${langTxt(b)}`:`${s.t} Pokémon · Karten auf ${langTxt(b)}`,'editbinder')}${panel}<div class="chips">${filters.map(([v,n])=>`<button class="chip ${bFilter===v?'active':''}" data-bf="${v}">${n}</button>`).join('')}</div>${sorts}<div class="search"><input id="bq" type="search" placeholder="${card?'Name oder Nummer suchen':'Pokémon oder Nummer suchen'}" aria-label="Suchen" value="${esc(bQuery)}" autocomplete="off"></div><div id="bgrid" style="--cols:${b.pockets===4?2:b.pockets>=12?4:3};--accent:${esc(b.accent)}"></div>`}
 // Keep the physical page independent of temporary searches and price sorting.
 const pagePositions=new Map()
 function renderPage(b,list,draw,el){
@@ -474,7 +394,7 @@ function shopList(){const m=new Map();const add=(c,b,n)=>{const k=ck(c);const e=
  const a=[...m.values()];a.sort((x,y)=>{const px=price(x.c).v,py=price(y.c).v;if(shopSort==='dex')return (x.n||1e5)-(y.n||1e5)||num(x.c.localId,y.c.localId);if(px==null&&py==null)return 0;if(px==null)return 1;if(py==null)return -1;return shopSort==='high'?py-px:px-py});return a}
 function shopView(){const a=shopList(),known=a.filter(x=>price(x.c).v!=null),sum=known.reduce((s,x)=>s+price(x.c).v,0);return head('Einkaufsliste','Alle Karten aus deinen Bindern, die dir noch fehlen.')+`<section class="panel"><small>Geschätzter Gesamtwert inkl. Bestellungen</small><div class="total">${sumTxt(sum,known.length<a.length)}</div><small>${a.length} fehlende Karten${known.length<a.length?` · ${a.length-known.length} ohne Preis`:''}</small></section><div class="chips">${[['high','Teuerste zuerst'],['low','Günstigste zuerst'],['dex','Pokédex / Nummer']].map(([v,n])=>`<button class="chip ${shopSort===v?'active':''}" data-ss="${v}">${n}</button>`).join('')}</div><section class="panel">${a.length?a.slice(0,shopLimit).map(x=>{const b=x.bs[0],open=x.n?`data-act="poke" data-dex="${x.n}" data-b="${esc(b.id)}"`:`data-act="bcard" data-b="${esc(b.id)}" data-id="${esc(x.c.id)}"`;return `<div class="result-card"><button ${open} style="border:0;background:none;padding:0;width:46px;flex:none" aria-label="${esc(x.c.name)} öffnen">${cardImg(x.c)}</button><div class="mid"><b>${S.orders?.[ck(x.c)]?"Bestellt · ":""}${esc(x.c.name)}</b><small>${esc(setOf(x.c))} · ${esc(x.c.localId)} · ${esc(x.c.lang.toUpperCase())}</small><small>${esc(rarityOf(x.c)||(x.n?DEX[x.n-1].de:''))} · ${esc(x.bs.map(b=>b.name).join(', '))}</small></div><div class="right">${priceTxt(x.c)}<br><a class="mini-cm" href="${esc(cmUrl(x.c))}" data-cmk="${esc(x.c.lang+':'+x.c.id)}" target="_blank" rel="noopener">${marketLabel(x.c)} ${icon('arrow')}</a></div></div>`}).join('')+(a.length>shopLimit?`<button class="secondary full mt" data-act="shopmore">Weitere anzeigen (${a.length-shopLimit})</button>`:''):'<p class="empty-state">Noch keine fehlenden Karten. Wähle in deinem Binder für ein Feld eine Karte aus oder lege einen Master-Set-Binder an.</p>'}</section><p class="notice">Trendpreise sind Richtwerte ohne Versand und nicht nach Sprache oder Zustand gefiltert. Der Cardmarket-Link sucht direkt nach der Karte in deiner Sprache.</p>`}
 function render(keep=false){const y=scrollY;app.innerHTML=tab==='binder'?(active?binderView():overview()):tab==='explore'?exploreView():tab==='scan'?scanView():tab==='stats'?portfolio():shopView();if(tab==='scan'){drawScan();loadIndex(scan.lang).catch(()=>{});drawIdxInfo()}if(tab==='binder'&&active)bgrid();if(tab==='explore'){if(xMode==='poke')dgrid();else{loadExplore();xlist()}}
- $('#nav').innerHTML=`<div class="nav-wrap"><div class="nav-inner">${[['binder','grid','Home'],['explore','dex','Entdecken'],['scan','cam','Scannen'],['shop','cart','Einkauf'],['stats','stats','Statistik']].map(([v,i,n])=>`<button class="tab ${tab===v?'active':''}" data-tab="${v}" aria-current="${tab===v?'page':'false'}">${icon(i)}${n}</button>`).join('')}</div></div>`;scrollTo(0,keep?y:0)}
+ $('#nav').innerHTML=`<div class="nav-wrap"><div class="nav-inner">${[['binder','grid','Binder'],['explore','dex','Entdecken'],['scan','cam','Scannen'],['shop','cart','Einkauf']].map(([v,i,n])=>`<button class="tab ${tab===v?'active':''}" data-tab="${v}" aria-current="${tab===v?'page':'false'}">${icon(i)}${n}</button>`).join('')}</div></div>`;scrollTo(0,keep?y:0)}
 function refreshLive(){if(SH&&modal.open){if(SH.view==='list'){drawList();const h=$('#shead');if(h&&SH.src.type!=='dex')h.innerHTML=collHead()}else if(document.activeElement?.tagName!=='INPUT')drawSheet()}if(document.activeElement?.tagName==='INPUT'){if(tab==='binder'&&active)bgrid();return}render(true)}
 
 // ---------- Karten-Sheet (Pokémon, Set oder Künstler) ----------
@@ -679,12 +599,12 @@ function drawScan(){const el=$('#scanres');if(!el)return;const pv=$('#scanprev')
 
 // ---------- Einstellungen & Binder bearbeiten ----------
 let draft=null;
-function settings(){SH=null;openSheet(`<div class="row"><h2>Einstellungen</h2><button class="round" data-act="close" aria-label="Schließen">${icon('close')}</button></div><div class="label">DEINE BINDER</div><section class="panel" style="padding:6px 17px">${S.binders.map(b=>`<div class="row detail-row"><span><b>${esc(b.name)}</b><br><small>${esc(bMeta(b))}</small></span><button class="chip" data-act="editb" data-b="${esc(b.id)}">${icon('edit')} Bearbeiten</button></div>`).join('')}</section><button class="primary full" data-act="newbinder">${icon('plus')} Neuen Binder anlegen</button><div class="label">DATEN</div><button class="secondary full" data-act="refresh">${icon('refresh')} Preise jetzt aktualisieren</button><button class="secondary full mt" data-act="export">Backup exportieren</button><button class="secondary full mt" data-act="import">Backup importieren</button><input type="file" id="importfile" accept="application/json,.json" hidden><p class="notice">MyBinder · Kartendaten, Sets, Künstler, Bilder und Preise: TCGdex (Cardmarket-Trendpreise). Zusatzquelle für fehlende Karten und Bilder: pokemontcg.io (englische Karten, Preise mit älterem Stand). Pokémon-Bilder: PokeAPI. Deine Sammlung wird nur in diesem Browser gespeichert – es gibt keine automatische Synchronisierung zwischen Geräten. Exportiere regelmäßig ein Backup (z. B. in die Dateien-App).</p><p class="notice" style="text-align:center;margin-top:6px">Version ${APP_VERSION}</p>`)}
+function settings(){SH=null;openSheet(`<div class="row"><h2>Einstellungen</h2><button class="round" data-act="close" aria-label="Schließen">${icon('close')}</button></div><div class="label">DEINE BINDER</div><section class="panel" style="padding:6px 17px">${S.binders.map(b=>`<div class="row detail-row"><span><b>${esc(b.name)}</b><br><small>${esc(bMeta(b))}</small></span><button class="chip" data-act="editb" data-b="${esc(b.id)}">${icon('edit')} Bearbeiten</button></div>`).join('')}</section><button class="primary full" data-act="newbinder">${icon('plus')} Neuen Binder anlegen</button><div class="label">DATEN</div><button class="secondary full mt" data-tab="stats">Statistik &amp; Wertverlauf</button><button class="secondary full mt" data-act="refresh">${icon('refresh')} Preise jetzt aktualisieren</button><button class="secondary full mt" data-act="export">Backup exportieren</button><button class="secondary full mt" data-act="import">Backup importieren</button><input type="file" id="importfile" accept="application/json,.json" hidden><p class="notice">MyBinder · Kartendaten, Sets, Künstler, Bilder und Preise: TCGdex (Cardmarket-Trendpreise). Zusatzquelle für fehlende Karten und Bilder: pokemontcg.io (englische Karten, Preise mit älterem Stand). Pokémon-Bilder: PokeAPI. Deine Sammlung wird nur in diesem Browser gespeichert – es gibt keine automatische Synchronisierung zwischen Geräten. Exportiere regelmäßig ein Backup (z. B. in die Dateien-App).</p><p class="notice" style="text-align:center;margin-top:6px">Version ${APP_VERSION}</p>`)}
 function editBinder(b){draft=b?structuredClone(b):newBinder({accent:ACCENTS[S.binders.length%ACCENTS.length]});draft._new=!b;drawEditor()}
 function drawEditor(){const d=draft,card=isCardB(d),n=card?d.cards.length:members(d).length;SH=null;
  const head2=`<div class="row"><h2>${d._new?'Neuer Binder':'Binder bearbeiten'}</h2><button class="round" data-act="close" aria-label="Schließen">${icon('close')}</button></div>${d._new?`<div class="seg" role="tablist" style="margin:14px 0 6px">${[['dex','Pokédex-Binder'],['set','Master-Set']].map(([v,l])=>`<button class="${(d._mode||'dex')===v?'on':''}" data-ek="${v}" role="tab" aria-selected="${(d._mode||'dex')===v}">${l}</button>`).join('')}</div>`:''}`;
  if(d._new&&d._mode==='set'){openSheet(`${head2}<p class="notice">Wähle ein Set – der Binder wird sofort mit allen Karten des Sets angelegt. Danach hakst du deine Karten mit einem Tipp ab.</p><label>Vorne auf dem Binder zeigen</label><div class="chips" style="flex-wrap:wrap;margin:6px 0 12px">${['auto','top','first','logo'].map(k=>`<button class="chip ${(['top','first','logo'].includes(d.cover)?d.cover:'auto')===k?'active':''}" data-ec="${k}">${COVERS[k]}</button>`).join('')}</div>${langSeg(d.lang,'el')}<div class="search"><input id="esq" type="search" placeholder="Set suchen, z. B. 151 oder Zenit" aria-label="Set suchen" value="${esc(d.sq||'')}" autocomplete="off"></div><div id="eslist"></div><p class="notice">Lieber einen Künstler sammeln? <button class="linkbtn" data-act="goex" data-m="artists" style="text-align:left">Zu den Künstlern</button></p>`);editorSets();return}
- openSheet(`${head2}<label for="bname" style="display:block;margin-top:8px">Name</label><input id="bname" value="${esc(d.name)}" maxlength="60">${card?`<p class="notice">${esc(KINDS[d.kind])} · ${n} Karten auf ${esc(LANGS[d.lang])}. Die Kartenliste wird automatisch aktuell gehalten.</p>${d.lang==='ja'?'':langChips(d)}`:`${langChips(d)}<label>Welche Pokémon?</label><div class="chips" style="flex-wrap:wrap;margin:6px 0 12px">${Object.entries(TYPES).map(([k,v])=>`<button class="chip ${d.type===k?'active':''}" data-et="${k}">${v}</button>`).join('')}</div><label>Generationen (keine Auswahl = alle)</label><div class="chips" style="flex-wrap:wrap;margin:6px 0 12px">${[1,2,3,4,5,6,7,8,9].map(g=>`<button class="chip ${d.gens.includes(g)?'active':''}" data-eg="${g}">Gen ${ROMAN[g]}</button>`).join('')}</div>`}<label>Vorne auf dem Binder zeigen</label><div class="chips" style="flex-wrap:wrap;margin:6px 0 12px">${coverOpts(d).map(k=>`<button class="chip ${(coverOpts(d).includes(d.cover)?d.cover:'auto')===k?'active':''}" data-ec="${k}">${COVERS[k]}</button>`).join('')}</div><label>Farbe</label><div class="swatches">${ACCENTS.map(a=>`<button class="${d.accent===a?'on':''}" style="background:${a}" data-ea="${a}" aria-label="Farbe ${a}"></button>`).join('')}</div>${card?'':`<p class="notice"><b>${n} Pokémon</b> → ${Math.ceil(n/9)} Binder-Seiten à 9 Karten.</p>`}<button class="primary full" data-act="savebinder">Speichern</button>${d._new?'':`<button class="secondary full mt danger" data-act="delbinder">Binder löschen</button>`}`)}
+ openSheet(`${head2}<label for="bname" style="display:block;margin-top:8px">Name</label><input id="bname" value="${esc(d.name)}" maxlength="60">${card?`<p class="notice">${esc(KINDS[d.kind])} · ${n} Karten auf ${esc(LANGS[d.lang])}. Die Kartenliste wird automatisch aktuell gehalten.</p>${d.lang==='ja'?'':langChips(d)}`:`${langChips(d)}<label>Welche Pokémon?</label><div class="chips" style="flex-wrap:wrap;margin:6px 0 12px">${Object.entries(TYPES).map(([k,v])=>`<button class="chip ${d.type===k?'active':''}" data-et="${k}">${v}</button>`).join('')}</div><label>Generationen (keine Auswahl = alle)</label><div class="chips" style="flex-wrap:wrap;margin:6px 0 12px">${[1,2,3,4,5,6,7,8,9].map(g=>`<button class="chip ${d.gens.includes(g)?'active':''}" data-eg="${g}">Gen ${ROMAN[g]}</button>`).join('')}</div>`}<label>Vorne auf dem Binder zeigen</label><div class="chips" style="flex-wrap:wrap;margin:6px 0 12px">${coverOpts(d).map(k=>`<button class="chip ${(coverOpts(d).includes(d.cover)?d.cover:'auto')===k?'active':''}" data-ec="${k}">${COVERS[k]}</button>`).join('')}</div><label>Farbe</label><div class="swatches">${ACCENTS.map(a=>`<button class="${d.accent===a?'on':''}" style="background:${a}" data-ea="${a}" aria-label="Farbe ${a}"></button>`).join('')}</div>${card?'':`<p class="notice"><b>${n} Pokémon</b> → ${Math.ceil(n/(d.pockets||9))} Binder-Seiten à ${d.pockets||9} Karten.</p>`}${options(d)}<button class="primary full" data-act="savebinder">Speichern</button>${d._new?'':`<button class="secondary full mt danger" data-act="delbinder">Binder löschen</button>`}`)}
 function langChips(d){const card=isCardB(d),opts=card?['de','en']:LORDER,ls=langsOf(d);
  return `<label>Kartensprachen im Binder</label><div class="chips" style="flex-wrap:wrap;margin:6px 0 4px">${opts.map(k=>`<button class="chip ${ls.includes(k)?'active':''}" data-elang="${k}" aria-pressed="${ls.includes(k)}">${ls.includes(k)?icon('check')+' ':''}${LANGS[k]}</button>`).join('')}</div><p class="notice" style="margin-top:4px">${ls.length>1?`Eine Karte zählt als gesammelt, wenn du sie auf ${ls.map(l=>LANGS[l]).join(' oder ')} hast.${card?'':` Neue Karten suchst du zuerst auf ${LANGS[ls[0]]}.`}`:'Tippe weitere Sprachen an, wenn dein Binder gemischt ist.'}</p>`}
 function editorSets(){const el=$('#eslist');if(!el||!draft)return;const lang=draft.lang,data=XS[lang];
@@ -806,10 +726,6 @@ function alternative(c){
  return 'https://www.cardmarket.com/de/Pokemon/Products/Search?searchString='+encodeURIComponent([c.name,c.localId].filter(Boolean).join(' '))
 }
 function marketLabel(c){return product(c)?'Cardmarket':'Kartensuche'}
-function summary(){
- const count=Object.keys(S.owned).filter(k=>S.owned[k]).length
- return '<section class="summary"><small>MEINE SAMMLUNG</small><strong>'+count+' Karten</strong><span>'+S.binders.length+' Binder · '+shopList().length+' offene Kaufziele</span></section>'
-}
 function recordValue(){
  const cards=Object.values(S.cards).filter(owned),values=cards.map(c=>price(c).v).filter(isNum)
  if(!values.length)return
@@ -831,7 +747,7 @@ function portfolio(){
  if(isNum(p)){cost+=p;if(isNum(v)){delta+=v-p;paired++}}
  return '<div class="row"><span>'+esc(c.name)+' · '+esc(c.localId)+'</span><b>'+priceTxt(c)+'</b></div>'
  })
- return head('Statistik','Jede Sprachversion zählt einmal.')+'<section class="summary"><small>GESCHÄTZTER WERT</small><strong>'+euro(value)+'</strong>'+known+' von '+cards.length+' Karten mit Preis</section><section class="panel">Erfasste Kaufpreise · '+euro(cost)+'<p>Wertänderung · '+(paired?euro(delta):'—')+' ('+paired+' vergleichbar)</p><small>Eigene Bewertungen haben Vorrang. Kaufpreise trägst du in den Kartendetails ein.</small></section>'+historyView()+'<section class="panel">'+rows.join('<hr>')+'</section>'
+ return '<button class="back" data-tab="binder">‹ Binder</button>'+head('Statistik','Jede Sprachversion zählt einmal.')+'<section class="panel"><small>GESCHÄTZTER WERT</small><div class="total">'+euro(value)+'</div>'+known+' von '+cards.length+' Karten mit Preis</section><section class="panel">Erfasste Kaufpreise · '+euro(cost)+'<p>Wertänderung · '+(paired?euro(delta):'—')+' ('+paired+' vergleichbar)</p><small>Eigene Bewertungen haben Vorrang. Kaufpreise trägst du in den Kartendetails ein.</small></section>'+historyView()+'<section class="panel">'+rows.join('<hr>')+'</section>'
 }
 function options(b){
  return '<div class="prefs"><label><input type="checkbox" id="paged" '+(b.paged?'checked':'')+'> Blättern</label><label>Plätze pro Seite <select id="pockets">'+[4,9,12,16].map(n=>'<option '+(n===(b.pockets||9)?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label><input id="separate" type="checkbox" '+(b.separate?'checked':'')+'> Eigene Haken pro Binder</label><small>Eigene Haken gelten nur hier. Bei Suche und Filtern siehst du eine Liste.</small></div>'
@@ -866,11 +782,14 @@ function toggleCard(c,b){
 document.addEventListener('change',e=>{
  const t=e.target,c=SH?.card
  if(t.id==='jump')jump(Number(t.value))
- if(t.id==='paged'){active.paged=t.checked;if(t.checked){bFilter='all';bQuery='';bSort=active.kind==='artist'?'set':'num'}save();render(true)}
- if(t.id==='pockets'){pagePositions.set(active.id,Math.floor((pagePositions.get(active.id)||0)*(active.pockets||9)/Number(t.value)));active.pockets=Number(t.value);save();render(true)}
- if(t.id==='separate'){
- if(t.checked&&!active.marks){active.marks={};for(const x of active.cards||Object.values(active.slots))if(x)active.marks[ck(x)]=hasIn(x,active)}
- active.separate=t.checked;save();render(true)
+ if(draft&&t.id==='paged')draft.paged=t.checked
+ if(draft&&t.id==='pockets'){syncDraft();draft.pockets=Number(t.value);drawEditor()}
+ if(draft&&t.id==='separate'){
+  if(t.checked&&!draft.marks){
+   draft.marks={}
+   for(const x of (isCardB(draft)?draft.cards:Object.values(draft.slots)))if(x)draft.marks[ck(x)]=hasIn(x,draft)
+  }
+  draft.separate=t.checked
  }
  if(c&&t.id==='paid'){const n=Number(t.value.replace(',','.'));S.paid??={}
  if(!t.value.trim())delete S.paid[ck(c)];else if(isNum(n)&&n>=0)S.paid[ck(c)]=n;else return toast('Ungültiger Preis');save()}
