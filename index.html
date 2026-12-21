@@ -184,43 +184,7 @@ input[type=search],input[type=number]{font-size:16px}}
 .header .subtitle,.project-info small,.project-info p,.field .fnum,.notice,.label{color:#bdc5d8}
 .chip.active,.tab.active{background:#494393;color:white}
 .panel hr{border:0;border-top:1px solid #414354}}
-body:has(.library){background:radial-gradient(ellipse at top,#fffefa,#f5ebdd 88%);color:#27190e}
-.library{max-width:680px;margin:auto;font-family:Georgia,serif;color:#24170d}
-.library strong{font:bold italic 28px Georgia}.library h1{font:700 clamp(31px,9vw,46px) Georgia;letter-spacing:-1.6px;margin:21px 0 6px}
-.library h2{color:inherit;font:700 23px Georgia;margin:21px 0 12px}
-.library .round{background:none;color:inherit;box-shadow:none;border:0}
-.library .create{background:#251910;color:#fff;margin-top:12px}
-.inventory{font:16px Georgia;border-bottom:1px solid #cba86e;padding-bottom:16px;margin-bottom:22px}
-.shelf,.samples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
-.shelf article{position:relative;min-width:0}.volume,.samples button,.recent button{background:none;border:none;padding:0;width:100%;color:inherit}
-.volume{display:flex;align-items:center;flex-direction:column;font:16px Georgia;height:100%}
-.volume b{font:700 20px/1.05 Georgia;overflow-wrap:anywhere;letter-spacing:-.6px;margin:16px 0 6px;max-width:100%}
-.volume b+span{margin-top:auto}.gold{width:85%;height:5px;border-radius:20px;background:#dbcab3;margin-top:9px;overflow:hidden}.gold i{display:block;height:100%;background:linear-gradient(100deg,#a15c0a,#f3bd51)}
-.painting{display:block;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 53% 44%,var(--glow),transparent 62%),linear-gradient(30deg,#080717,var(--ink) 44%,var(--ink));width:100%;height:100%}
-.painting:before{content:"";position:absolute;inset:0;background:radial-gradient(#fff9 .7px,transparent 1.3px) 0 0/24px 29px,radial-gradient(#ffe69d .7px,transparent 1px) 0 0/39px 47px;opacity:.7}
-.painting img{position:absolute;width:90%;height:100%;object-fit:contain;right:0;filter:drop-shadow(0 8px 7px #0006)}
-.binding{display:block;position:relative;width:98%;aspect-ratio:.74;transform:perspective(690px) rotateY(8deg);box-shadow:0 12px 13px -6px #32160177,0 3px 1px #543521;border-radius:10% 5% 5% 10%;overflow:hidden}
-.binding:before,.binding:after{content:"";position:absolute;z-index:2}
-.binding:after{inset:4% 5% 4% 15%;border:1px solid #f6d692;outline:1px solid #ffe3a784;outline-offset:3px;border-radius:5px}
-.binding:before{inset:0 88% 0 0;background:linear-gradient(90deg,#0009,#fff3 34%,#0007 84%,#0002),linear-gradient(transparent 8%,#f2bf6a 8% 9%,transparent 9% 91%,#f2bf6a 91% 92%,transparent 92%)}
-.pencil{position:absolute;right:4%;top:8px;width:36px;height:36px;border-radius:50%;border:1px solid #fff9;background:#fffcf0;color:#251910;display:grid;place-items:center}.pencil svg{width:16px}
-.samples button{font-weight:600}.samples .painting{height:105px;border-radius:14px;margin-bottom:8px}.samples button[aria-pressed=true] .painting{outline:3px solid #b88939}
-.recent{display:flex;gap:10px;overflow:auto;padding-bottom:18px}.recent button{flex:0 0 31%}
-body:has(.vista){background:#100f21;color:white}.vista{position:relative;margin:-16px -16px 0;padding:14px 18px 22px;isolation:isolate;overflow:hidden}
-.vista .painting,.vista:after{position:absolute;inset:0;z-index:-2}.vista .painting img{width:80%;right:-5%;top:-9%}
-.vista:after{content:"";z-index:-1;background:linear-gradient(transparent 20%,#100f2152 45%,#100f21 99%)}
-.vista h1{margin:108px 0 8px;color:white;font:700 clamp(30px,8vw,42px)/1 Georgia;letter-spacing:-1px;max-width:85%}
-.vista button,.vista .back{border:0;background:#141124aa;color:white;min-height:44px;border-radius:24px;padding:10px;margin:0}
-.vista .gold{display:block;width:100%;height:8px;background:#ffffff30}.vista i{background:linear-gradient(90deg,#fff9,var(--tone))}
-#app:has(.vista) .pager select,#app:has(.vista) .pager button{color:white;background:#292445}
-#app:has(.vista) .field{background:#242038;color:white;border:1px solid #524968}
-#app:has(.vista) .fnum,#app:has(.vista) .page-label{color:#d7cdea}
-#app:has(.vista) .chip:not(.active){background:#292441;color:#eee}
 .nav-inner .tab[data-tab=scan]{position:relative;overflow:visible;padding-top:35px}.nav-inner .tab[data-tab=scan] svg{position:absolute;top:-21px;width:55px;height:55px;border-radius:50%;background:linear-gradient(#f02832,#aa0010);padding:13px;border:3px solid white;color:white;box-shadow:0 5px 12px #4005}
-body:has(.vista) .nav-wrap{background:linear-gradient(transparent,#100f21)}body:has(.vista) .nav-inner{background:#28223adc}body:has(.vista) .tab{color:white}body:has(.vista) .tab.active{background:#675490}
-body:has(.library) .nav-inner{background:#fffcf3ed}body:has(.library) .tab{color:#37271d}body:has(.library) .tab.active{background:#e8d5b9}
-@media(min-width:740px){.samples{grid-template-columns:repeat(4,1fr)}.vista .painting img{width:57%}.vista h1{margin-top:145px}}
-#app:has(.library),#app:has(.vista){background:transparent}.vista .row{color:white}.vista button{font-size:14px}.library .volume b{color:#24170d}.library .recent .ci{display:block;width:100%}.painting img{display:block}.library .inventory{color:#674227}
 </style></head><body>
 <main id="app"><p class="notice">MyBinder wird geladen …</p></main><nav id="nav" aria-label="Navigation"></nav><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>
@@ -379,44 +343,19 @@ function fanHtml(b,s){const mode=coverOpts(b).includes(b.cover)?b.cover:'auto';
  list=list.slice(0,3);
  if(!isCardB(b)&&list.length<2)return art();
  return list.map(c=>cardImg(c)).join('')}
-const themes=[
- [25,'Pikachu','#8c151d','#ffac30'],[249,'Lugia','#15194d','#8386ff'],
- [150,'Mewtu','#40104e','#ef9dff'],[384,'Rayquaza','#063932','#4ed6a4'],
- [6,'Glurak','#6f1c12','#ff7951'],[151,'Mew','#552344','#ffbbda'],
- [245,'Suicune','#032952','#6cddff'],[250,'Ho-Oh','#622207','#ffd761']
-]
-function motif(b){
- return themes.find(t=>t[0]===b.coverDex)||themes[/30|kanto/i.test(b.name)?0:1]
-}
-function painting(t){
- return `<span class="painting" style="--ink:${t[2]};--glow:${t[3]}"><img src="${ART+t[0]}.png" alt="${t[1]}"></span>`
-}
-function coverPicker(b){
- SH=null
- openSheet(`<div class="row"><h2>Cover wählen</h2><button class="round" data-act="close" aria-label="Schließen">${icon('close')}</button></div><p>${esc(b.name)}</p><div class="samples">${themes.map(t=>`<button data-theme="${t[0]}" data-b="${esc(b.id)}" aria-pressed="${motif(b)===t}">${painting(t)}${t[1]}</button>`).join('')}</div>`)
-}
-function overview(){
- const recent=Object.values(S.cards).filter(owned).reverse().slice(0,6)
- return `<section class="library"><div class="row"><strong>MyBinder</strong><button class="round" data-act="settings" aria-label="Einstellungen">${icon('settings')}</button></div>
- <div class="row"><h1>Meine Binder</h1><button class="round create" aria-label="Binder erstellen" data-act="newbinder">${icon('plus')}</button></div>
- <div class="inventory">${Object.keys(S.owned).filter(k=>S.owned[k]).length} Karten · ${S.binders.length} Binder</div>
- <div class="shelf">${S.binders.map(b=>{const s=bstats(b);return `<article><button class="volume" data-act="open" data-b="${esc(b.id)}"><span class="binding">${painting(motif(b))}</span><b>${esc(b.name)}</b><span>${s.have} / ${s.t}</span><span class="gold"><i style="width:${s.pct}%"></i></span></button><button class="pencil" data-cover="${esc(b.id)}" aria-label="Cover ändern – ${esc(b.name)}">${icon('edit')}</button></article>`}).join('')}</div>
- ${recent.length?`<h2>Zuletzt gesammelt</h2><div class="recent">${recent.map(c=>`<button data-recent="${esc(ck(c))}" aria-label="${esc(c.name)}">${cardImg(c)}</button>`).join('')}</div>`:''}
- <button class="secondary full" data-act="newbinder">+ Binder anlegen</button></section>`
-}
-let toolsOpen=false
+function overview(){return `<div class="brand">${LOGO}<span><b>My</b>Binder</span></div>`+head('Meine Binder','')+summary()+`<div class="label">${S.binders.length} BINDER</div>`+S.binders.map(b=>{const s=bstats(b);const fan=fanHtml(b,s);
+ return `<button class="project" data-act="open" data-b="${esc(b.id)}" style="--accent:${esc(b.accent)}"><div class="project-info"><h3>${esc(b.name)}</h3><div class="meta">${esc(bMeta(b))}</div><div class="count"><span>${s.have} / ${s.t} Karten</span><span class="pct">${s.pct}%</span></div>${progress(s.pct)}<div class="values"><div><span>Gesammelt</span><b>${euro(s.haveV)}</b></div><div><span>Fehlt noch</span><b>${sumTxt(s.missV,s.missOpen)}</b></div>${isCardB(b)?'':`<div><span>Wunschkarten</span><b>${s.chosen} / ${s.t}</b></div>`}</div></div>${fan.logo?`<div class="fan">${fan.logo}</div>`:`<div class="fan"><div class="fan-stack">${fan}</div></div>`}</button>`}).join('')+`<button class="secondary full" data-act="newbinder">${icon('plus')} Neuen Binder anlegen</button><p class="statusline">Preise: Cardmarket-Trend über TCGdex, täglich aktualisiert. Alle Daten bleiben in diesem Browser – denk an regelmäßige Backups (Einstellungen).</p>`}
 function binderView(){const b=active,s=bstats(b),card=isCardB(b);
  const panel=card?`<section class="panel" style="--accent:${esc(b.accent)}"><div class="row"><b>${s.have} / ${s.t} Karten</b><b style="color:${esc(b.accent)}">${s.pct}%</b></div><div style="margin:12px 0">${progress(s.pct)}</div><div class="row"><small>Wert gesammelt</small><b>${euro(s.haveV)}</b></div><div class="row" style="margin-top:7px"><small>Fehlende Karten kosten</small><b>${sumTxt(s.missV,s.missOpen)}</b></div><p class="notice">${s.t-s.have} Karten fehlen dir noch${s.loaded<s.t?` · Preise werden geladen (${s.loaded}/${s.t})`:''} · Tippe auf den Kreis oben rechts an einer Karte, um sie schnell abzuhaken.</p></section>`
  :`<section class="panel" style="--accent:${esc(b.accent)}"><div class="row"><b>${s.have} / ${s.t} Karten</b><b style="color:${esc(b.accent)}">${s.pct}%</b></div><div style="margin:12px 0">${progress(s.pct)}</div><div class="row"><small>Wert gesammelt</small><b>${euro(s.haveV)}</b></div><div class="row" style="margin-top:7px"><small>Fehlende Wunschkarten kosten</small><b>${sumTxt(s.missV,s.missOpen)}</b></div><p class="notice">${s.t-s.chosen} Felder noch ohne Wunschkarte · ${s.chosen-s.have} Karten fehlen dir noch</p></section>`;
  const filters=card?[['all','Alle'],['missing','Fehlend'],['owned','Gesammelt']]:[['all','Alle'],['missing','Fehlend'],['owned','Gesammelt'],['empty','Ohne Karte'],['leg','Legendär'],['myth','Mysteriös']];
  const sorts=card?`<div class="chips">${[[b.kind==='set'?'num':'set',b.kind==='set'?'Nummer':'Set & Nummer'],['rare','Seltenheit'],['high','Preis ↓'],['low','Preis ↑']].map(([v,n])=>`<button class="chip ${bSort===v?'active':''}" data-bs="${v}">${n}</button>`).join('')}</div>`:'';
- const theme=motif(b)
- return `<section class="vista" style="--tone:${theme[3]}">${painting(theme)}<div class="row"><button data-act="home">‹ Binder</button><button data-cover="${esc(b.id)}">Cover</button><button data-act="editbinder">Bearbeiten</button></div><h1>${esc(b.name)}</h1><div class="row"><b>${s.have} / ${s.t}</b><button data-tools="1" aria-expanded="${toolsOpen}">${toolsOpen?'Schließen':'Suche & Filter'}</button></div><span class="gold"><i style="width:${s.pct}%"></i></span></section><div ${toolsOpen?'':'hidden'}>${panel}${options(b)}<div class="chips">${filters.map(([v,n])=>`<button class="chip ${bFilter===v?'active':''}" data-bf="${v}">${n}</button>`).join('')}</div>${sorts}<div class="search"><input id="bq" type="search" placeholder="${card?'Name oder Nummer suchen':'Pokémon oder Nummer suchen'}" aria-label="Suchen" value="${esc(bQuery)}" autocomplete="off"></div></div><div id="bgrid" style="--cols:${b.pockets===4?2:b.pockets>=12?4:3};--accent:${esc(b.accent)}"></div>`}
+ return `<button class="back" data-act="home">${icon('back')} Binder</button>${head(b.name,card?`${KINDS[b.kind]} · ${s.t} Karten · ${langTxt(b)}`:`${s.t} Pokémon · Karten auf ${langTxt(b)}`,'editbinder')}${panel}${options(b)}<div class="chips">${filters.map(([v,n])=>`<button class="chip ${bFilter===v?'active':''}" data-bf="${v}">${n}</button>`).join('')}</div>${sorts}<div class="search"><input id="bq" type="search" placeholder="${card?'Name oder Nummer suchen':'Pokémon oder Nummer suchen'}" aria-label="Suchen" value="${esc(bQuery)}" autocomplete="off"></div><div id="bgrid" style="--cols:${b.pockets===4?2:b.pockets>=12?4:3};--accent:${esc(b.accent)}"></div>`}
 // Keep the physical page independent of temporary searches and price sorting.
 const pagePositions=new Map()
 function renderPage(b,list,draw,el){
  const size=b.pockets||9,total=Math.ceil(list.length/size)
- if(b.paged===false||!total)return false
+ if(!b.paged||!total)return false
  const page=Math.min(total-1,Math.max(0,pagePositions.get(b.id)||0))
  pagePositions.set(b.id,page)
  const start=page*size,items=list.slice(start,start+size)
@@ -704,14 +643,10 @@ function setOwned(c,val){const before=new Map(S.binders.map(b=>[b.id,bstats(b).p
 function celebrate(text){const host=modal.open?modal:document.body,ban=document.createElement('div');ban.className='banner';ban.textContent=text;host.append(ban);if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const l=document.createElement('div');l.className='confetti';for(let i=0;i<64;i++){const e=document.createElement('i');e.style.cssText=`left:${Math.random()*100}%;background:${['#2a75bb','#FFCB05','#74c8ad','#3c5aa6','#f2a900'][i%5]};--dx:${(Math.random()-.5)*250}px;--rot:${Math.random()*1100-550}deg;animation-delay:${Math.random()*.35}s`;l.append(e)}host.append(l);setTimeout(()=>l.remove(),3300)}setTimeout(()=>ban.remove(),3300)}
 function binderCards(){const all=new Map();for(const b of S.binders){for(const c of Object.values(b.slots))all.set(ck(c),c);for(const c of b.cards||[])all.set(ck(c),c)}return all}
 async function refreshAll(){const all=binderCards();for(const c of Object.values(S.cards))all.set(ck(c),c);toast(`Preise für ${all.size} Karten werden aktualisiert …`);let ok=0;await Promise.all([...all.values()].map(c=>detail(c,true).then(()=>ok++,()=>{})));if(ok)recordValue();toast(ok?`${ok} Preise aktualisiert`:'Aktualisierung fehlgeschlagen – Internet prüfen')}
-function openBinder(b){toolsOpen=false;active=b;bFilter='all';bQuery='';bLimit=90;bSort=b.kind==='artist'?'set':'num';tab='binder';render();if(isCardB(b)){const p=b.kind==='set'?setData(b.src.id,b.lang).then(m=>m.cards):artistCards(b.src.names||[b.src.name],b.lang);p.then(cs=>{if(cs.length&&cs.length>=b.cards.length&&JSON.stringify(cs.map(brief))!==JSON.stringify(b.cards)&&b.cards.every(old=>cs.some(c=>ck(c)===ck(old)))){b.cards=cs.map(brief);save();if(active===b)render(true)}}).catch(()=>{});b.cards.forEach(c=>detail(c).catch(()=>{}))}}
+function openBinder(b){active=b;bFilter='all';bQuery='';bLimit=90;bSort=b.kind==='artist'?'set':'num';tab='binder';render();if(isCardB(b)){const p=b.kind==='set'?setData(b.src.id,b.lang).then(m=>m.cards):artistCards(b.src.names||[b.src.name],b.lang);p.then(cs=>{if(cs.length&&cs.length>=b.cards.length&&JSON.stringify(cs.map(brief))!==JSON.stringify(b.cards)&&b.cards.every(old=>cs.some(c=>ck(c)===ck(old)))){b.cards=cs.map(brief);save();if(active===b)render(true)}}).catch(()=>{});b.cards.forEach(c=>detail(c).catch(()=>{}))}}
 
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
  if(d.tab){tab=d.tab;active=null;closeSheet();render();return}
- if(d.tools){toolsOpen=!toolsOpen;if(!toolsOpen){bFilter='all';bQuery='';bSort=active.kind==='artist'?'set':'num'}render(true);return}
- if(d.cover){coverPicker(binder(d.cover));return}
- if(d.theme){const b=binder(d.b);b.coverDex=Number(d.theme);save();closeSheet();render(true);return}
- if(d.recent){const c=S.cards[d.recent];if(c){SH=newSH({type:'set'},c.lang,{view:'card',card:c,cards:[c]});drawSheet();detail(c).catch(()=>{})}return}
  if(d.step){jump((pagePositions.get(active.id)||0)+Number(d.step));return}
  if(d.bf){bFilter=d.bf;bLimit=90;render(true);return}
  if(d.bs){bSort=d.bs;bLimit=90;render(true);return}
@@ -840,7 +775,7 @@ function portfolio(){
  return head('Statistik','Jede Sprachversion zählt einmal.')+'<section class="summary"><small>GESCHÄTZTER WERT</small><strong>'+euro(value)+'</strong>'+known+' von '+cards.length+' Karten mit Preis</section><section class="panel">Erfasste Kaufpreise · '+euro(cost)+'<p>Wertänderung · '+(paired?euro(delta):'—')+' ('+paired+' vergleichbar)</p><small>Eigene Bewertungen haben Vorrang. Kaufpreise trägst du in den Kartendetails ein.</small></section>'+historyView()+'<section class="panel">'+rows.join('<hr>')+'</section>'
 }
 function options(b){
- return '<div class="prefs"><label><input type="checkbox" id="paged" '+(b.paged!==false?'checked':'')+'> Blättern</label><label>Plätze pro Seite <select id="pockets">'+[4,9,12,16].map(n=>'<option '+(n===(b.pockets||9)?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label><input id="separate" type="checkbox" '+(b.separate?'checked':'')+'> Eigene Haken pro Binder</label><small>Eigene Haken gelten nur hier. Bei Suche und Filtern siehst du eine Liste.</small></div>'
+ return '<div class="prefs"><label><input type="checkbox" id="paged" '+(b.paged?'checked':'')+'> Blättern</label><label>Plätze pro Seite <select id="pockets">'+[4,9,12,16].map(n=>'<option '+(n===(b.pockets||9)?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label><input id="separate" type="checkbox" '+(b.separate?'checked':'')+'> Eigene Haken pro Binder</label><small>Eigene Haken gelten nur hier. Bei Suche und Filtern siehst du eine Liste.</small></div>'
 }
 function extras(c){
  const k=ck(c)
