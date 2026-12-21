@@ -185,6 +185,25 @@ input[type=search],input[type=number]{font-size:16px}}
 .chip.active,.tab.active{background:#494393;color:white}
 .panel hr{border:0;border-top:1px solid #414354}}
 .nav-inner .tab[data-tab=scan]{position:relative;overflow:visible;padding-top:35px}.nav-inner .tab[data-tab=scan] svg{position:absolute;top:-21px;width:55px;height:55px;border-radius:50%;background:linear-gradient(#f02832,#aa0010);padding:13px;border:3px solid white;color:white;box-shadow:0 5px 12px #4005}
+/* Rectangular layout */
+:root{--surface:#fff;--line:#dce1eb;--ground:#f3f5f9;--selected:#204caa}
+@media(prefers-color-scheme:dark){:root{--surface:#1c202b;--line:#393f51;--ground:#10131a;--selected:#afc5ff}}
+body,#app,dialog{background:var(--ground)}
+#app *,dialog,dialog *,#nav *,#toast,.undo{border-radius:0!important}
+.project,.panel,.field,.result-card,.round,.secondary,.search,.seg,dialog{background:var(--surface);border:1px solid var(--line);box-shadow:none}
+.project{border-left:4px solid var(--accent);padding-block:18px}
+.summary{background:linear-gradient(112deg,#112340,#29479d);padding:20px;isolation:isolate}
+.summary:after{z-index:-1;inset:-40% -55px auto auto;transform:skewX(-19deg);height:200%;background:repeating-linear-gradient(90deg,transparent 0 15px,#ffffff15 15px 29px);border-radius:0}
+.summary strong,.count,.total{font-variant-numeric:tabular-nums}
+.field.own{border-color:#309b73}.field .tick,.dexwrap .tick{box-shadow:0 1px 5px #1019342b}
+.nav-wrap{padding:0 0 var(--safe);background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 16px #0e193509}
+.nav-inner{padding:0;border:none;box-shadow:none;background:transparent;max-width:620px}
+.nav-inner .tab{height:66px;justify-content:center;padding:0;gap:6px;border-top:3px solid transparent;font-size:clamp(10px,2.7vw,12px)}
+.nav-inner .tab.active{color:var(--selected);background:transparent;border-top-color:currentColor}
+.nav-inner .tab[data-tab=scan]{padding:0 0 8px;justify-content:flex-end;border:0}
+.nav-inner .tab[data-tab=scan] svg{top:-12px;width:54px;height:54px;background:#d61830;box-shadow:0 3px 7px #78041b26;border:2px solid var(--surface)}
+.nav-inner .tab[data-tab=scan].active{color:#e43146}
+@media(max-width:360px){.project{padding-inline:10px}.project-info{padding-right:4px}}
 </style></head><body>
 <main id="app"><p class="notice">MyBinder wird geladen …</p></main><nav id="nav" aria-label="Navigation"></nav><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>
