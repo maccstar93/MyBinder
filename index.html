@@ -43,7 +43,7 @@ small,.muted{color:#767d90;font-size:12px;line-height:1.4}
 .ci.noimg img{display:none}.ci.dim img{filter:grayscale(.8);opacity:.55}
 .nav-wrap{position:fixed;bottom:0;left:0;right:0;padding:12px 16px calc(13px + var(--safe));background:linear-gradient(transparent,#f4f6fbe8 78%);z-index:20;pointer-events:none}
 .nav-inner{max-width:560px;margin:auto;display:flex;padding:5px;border-radius:35px;background:#ffffffbf;border:1px solid #fff;box-shadow:inset 0 1px 2px #fff,0 8px 26px #263b6a24;backdrop-filter:blur(25px) saturate(170%);-webkit-backdrop-filter:blur(25px) saturate(170%);pointer-events:auto}
-.tab{flex:1;display:flex;align-items:center;flex-direction:column;gap:5px;border:0;background:transparent;color:#72798a;border-radius:29px;padding:10px 4px 8px;font-size:11px;font-weight:650}.tab.active{background:#FFCB05;color:#1d3f8f}
+
 .panel{padding:17px;border-radius:24px;border:1px solid #fff;background:#ffffffdb;box-shadow:0 5px 18px #253c7210;margin:13px 0}
 .notice{font-size:12px;line-height:1.45;color:#707b91;margin:12px 2px}
 .back{display:inline-flex;align-items:center;gap:3px;background:#ffffffb8;border:0;border-radius:23px;color:#2a75bb;padding:9px 13px;font-size:13px;font-weight:650;margin-bottom:20px}.back .icon{width:17px}
@@ -165,11 +165,16 @@ label.primary,label.secondary{cursor:pointer}
 .prefs{display:grid;grid-template-columns:1fr}
 .prefs select{width:auto;margin-left:auto}
 
-.nav-inner .tab{min-width:0;padding-inline:0;font-size:clamp(10px,2.8vw,11px);justify-content:center;height:60px}
-.nav-inner [data-tab="scan"]{position:relative;padding:0 0 8px;justify-content:flex-end;color:#1d3f8f;background:transparent}
-.nav-inner [data-tab="scan"] .icon{position:absolute;top:-19px;left:50%;transform:translateX(-50%);box-sizing:border-box;width:54px;height:54px;padding:11px;border:3px solid white;border-radius:50%;background:#1d3f8f;color:#ffcb05;box-shadow:0 4px 11px #1d3f8f45}
-.nav-inner [data-tab="scan"].active .icon{background:#ffcb05;color:#1d3f8f}
-@media(max-width:360px){.nav-wrap{padding-inline:7px}}
+.nav-inner{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px 6px;background:#ffffffed}
+.nav-inner .tab{position:relative;display:grid;grid-template-rows:24px 14px;align-content:center;justify-items:center;align-items:center;row-gap:5px;height:60px;min-width:0;padding:0;border:0;border-radius:20px;background:transparent;color:#626b7e;font-size:clamp(10px,2.8vw,11px);font-weight:600;line-height:14px;letter-spacing:-.15px;white-space:nowrap}
+.nav-inner .tab.active{color:#1d3f8f}
+.nav-inner .tab.active:not([data-tab="scan"]):after{content:"";position:absolute;bottom:1px;width:22px;height:3px;background:#ffcb05;border-radius:3px}
+.nav-inner .tab .icon{width:24px;height:24px;stroke-width:1.8}
+.nav-inner .tab span{grid-row:2}
+.nav-inner .tab[data-tab="scan"] .icon{position:absolute;top:-15px;left:50%;transform:translateX(-50%);box-sizing:border-box;width:50px;height:50px;padding:10px;border:3px solid white;border-radius:50%;background:#1d3f8f;color:#ffcb05;box-shadow:0 3px 9px #1d3f8f32}
+.nav-inner .tab[data-tab="scan"].active .icon{background:#ffcb05;color:#1d3f8f}
+.nav-inner .tab:focus-visible{outline:2px solid #1d3f8f;outline-offset:1px}
+@media(max-width:375px){.nav-wrap{padding-inline:7px}.nav-inner{padding-inline:3px}.nav-inner .tab{font-size:10px}}
 </style></head><body>
 <main id="app"><p class="notice">MyBinder wird geladen …</p></main><nav id="nav" aria-label="Navigation"></nav><dialog id="modal"></dialog><div id="toast" role="status"></div>
 <script>
@@ -199,6 +204,13 @@ const pad=n=>String(n).padStart(4,'0');
 const isNum=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
 const euro=n=>isNum(n)?n.toLocaleString('de-DE',{style:'currency',currency:'EUR'}):'—';
 const P={stats:'<path d="M5 20V10m7 10V4m7 16v-7"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',dex:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',cart:'<path d="M3 4h2.5l2.2 11h10.6L21 7H6.4"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>',back:'<path d="M15 5l-7 7 7 7"/>',check:'<path d="M5 12l4 4L19 6"/>',circle:'<circle cx="12" cy="12" r="8"/>',plus:'<path d="M12 5v14M5 12h14"/>',close:'<path d="M6 6l12 12M18 6L6 18"/>',arrow:'<path d="M7 17L17 7M8 7h9v9"/>',refresh:'<path d="M20 11a8 8 0 10-2 6M20 4v7h-7"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/>',cam:'<path d="M4 8h3.5l2-3h5l2 3H20v11H4z"/><circle cx="12" cy="13" r="3.8"/>'};
+const navIcons={
+ grid:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 3v18M3 8h3m-3 8h3m6-8h4"/>',
+ dex:'<circle cx="12" cy="12" r="9.25"/><path d="m16 8-2.6 5.4L8 16l2.6-5.4Z"/>',
+ cam:'<path d="M5 6.5h2.5L9.3 4h5.4l1.8 2.5H19a2.5 2.5 0 0 1 2.5 2.5v8.5A2.5 2.5 0 0 1 19 20H5a2.5 2.5 0 0 1-2.5-2.5V9A2.5 2.5 0 0 1 5 6.5Z"/><circle cx="12" cy="13" r="4"/>',
+ cart:'<path d="M2 4h3l2.6 11h11l2.5-8H6"/><circle cx="9" cy="19.5" r="1.25"/><circle cx="18" cy="19.5" r="1.25"/>',
+ stats:'<rect x="3" y="10" width="4" height="10" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="17" y="7" width="4" height="13" rx="1"/>'
+}
 const icon=n=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${P[n]||P.circle}</svg>`;
 
 // ---------- Speicher ----------
@@ -400,7 +412,7 @@ function shopList(){const m=new Map();const add=(c,b,n)=>{const k=ck(c);const e=
  const a=[...m.values()];a.sort((x,y)=>{const px=price(x.c).v,py=price(y.c).v;if(shopSort==='dex')return (x.n||1e5)-(y.n||1e5)||num(x.c.localId,y.c.localId);if(px==null&&py==null)return 0;if(px==null)return 1;if(py==null)return -1;return shopSort==='high'?py-px:px-py});return a}
 function shopView(){const a=shopList(),known=a.filter(x=>price(x.c).v!=null),sum=known.reduce((s,x)=>s+price(x.c).v,0);return head('Einkaufsliste','Alle Karten aus deinen Bindern, die dir noch fehlen.')+`<section class="panel"><small>Geschätzter Gesamtwert inkl. Bestellungen</small><div class="total">${sumTxt(sum,known.length<a.length)}</div><small>${a.length} fehlende Karten${known.length<a.length?` · ${a.length-known.length} ohne Preis`:''}</small></section><div class="chips">${[['high','Teuerste zuerst'],['low','Günstigste zuerst'],['dex','Pokédex / Nummer']].map(([v,n])=>`<button class="chip ${shopSort===v?'active':''}" data-ss="${v}">${n}</button>`).join('')}</div><section class="panel">${a.length?a.slice(0,shopLimit).map(x=>{const b=x.bs[0],open=x.n?`data-act="poke" data-dex="${x.n}" data-b="${esc(b.id)}"`:`data-act="bcard" data-b="${esc(b.id)}" data-id="${esc(x.c.id)}"`;return `<div class="result-card"><button ${open} style="border:0;background:none;padding:0;width:46px;flex:none" aria-label="${esc(x.c.name)} öffnen">${cardImg(x.c)}</button><div class="mid"><b>${S.orders?.[ck(x.c)]?"Bestellt · ":""}${esc(x.c.name)}</b><small>${esc(setOf(x.c))} · ${esc(x.c.localId)} · ${esc(x.c.lang.toUpperCase())}</small><small>${esc(rarityOf(x.c)||(x.n?DEX[x.n-1].de:''))} · ${esc(x.bs.map(b=>b.name).join(', '))}</small></div><div class="right">${priceTxt(x.c)}<br><a class="mini-cm" href="${esc(cmUrl(x.c))}" data-cmk="${esc(x.c.lang+':'+x.c.id)}" target="_blank" rel="noopener">${marketLabel(x.c)} ${icon('arrow')}</a></div></div>`}).join('')+(a.length>shopLimit?`<button class="secondary full mt" data-act="shopmore">Weitere anzeigen (${a.length-shopLimit})</button>`:''):'<p class="empty-state">Noch keine fehlenden Karten. Wähle in deinem Binder für ein Feld eine Karte aus oder lege einen Master-Set-Binder an.</p>'}</section><p class="notice">Trendpreise sind Richtwerte ohne Versand und nicht nach Sprache oder Zustand gefiltert. Der Cardmarket-Link sucht direkt nach der Karte in deiner Sprache.</p>`}
 function render(keep=false){const y=scrollY;app.innerHTML=tab==='binder'?(active?binderView():overview()):tab==='explore'?exploreView():tab==='scan'?scanView():tab==='stats'?portfolio():shopView();if(tab==='scan'){drawScan();loadIndex(scan.lang).catch(()=>{});drawIdxInfo()}if(tab==='binder'&&active)bgrid();if(tab==='explore'){if(xMode==='poke')dgrid();else{loadExplore();xlist()}}
- $('#nav').innerHTML=`<div class="nav-wrap"><div class="nav-inner">${[['binder','grid','Binder'],['explore','dex','Entdecken'],['scan','cam','Scannen'],['shop','cart','Einkauf'],['stats','stats','Statistik']].map(([v,i,n])=>`<button class="tab ${tab===v?'active':''}" data-tab="${v}" aria-current="${tab===v?'page':'false'}">${icon(i)}${n}</button>`).join('')}</div></div>`;scrollTo(0,keep?y:0)}
+ $('#nav').innerHTML=`<div class="nav-wrap"><div class="nav-inner">${[['binder','grid','Binder'],['explore','dex','Entdecken'],['scan','cam','Scannen'],['shop','cart','Einkauf'],['stats','stats','Statistik']].map(([v,i,n])=>`<button class="tab ${tab===v?'active':''}" data-tab="${v}" aria-current="${tab===v?'page':'false'}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${navIcons[i]}</svg><span>${n}</span></button>`).join('')}</div></div>`;scrollTo(0,keep?y:0)}
 function refreshLive(){if(SH&&modal.open){if(SH.view==='list'){drawList();const h=$('#shead');if(h&&SH.src.type!=='dex')h.innerHTML=collHead()}else if(document.activeElement?.tagName!=='INPUT')drawSheet()}if(document.activeElement?.tagName==='INPUT'){if(tab==='binder'&&active)bgrid();return}render(true)}
 
 // ---------- Karten-Sheet (Pokémon, Set oder Künstler) ----------
